@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>12HMM26 — Competition Program</title>
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0 auto;max-width:780px;background:#fff;color:#111;
+    font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+    padding:28px 20px 70px;-webkit-font-smoothing:antialiased}
+
+  header{border-bottom:2px solid #111;padding-bottom:12px;margin-bottom:28px}
+  h1{font-size:23px;margin:0 0 4px;letter-spacing:-.4px;font-weight:700}
+  .vitals{font-size:13px;color:#555}
+  .vitals b{color:#111}
+
+  h2{font-size:11.5px;letter-spacing:1.6px;text-transform:uppercase;font-weight:700;
+    margin:38px 0 12px;padding-bottom:6px;border-bottom:1px solid #111}
+  h3{font-size:13px;font-weight:700;margin:22px 0 7px}
+
+  p{margin:0 0 11px}
+  .lede{font-size:14px;color:#333;margin-bottom:16px}
+
+  ol.principles{margin:0;padding:0;list-style:none;counter-reset:p}
+  ol.principles li{counter-increment:p;padding:11px 0 11px 40px;position:relative;
+    border-bottom:1px solid #e6e6e6;font-size:14px}
+  ol.principles li:last-child{border-bottom:none}
+  ol.principles li::before{content:counter(p);position:absolute;left:0;top:11px;
+    font-weight:700;font-size:12px;width:23px;height:23px;line-height:23px;
+    text-align:center;border:1.5px solid #111;border-radius:50%}
+  ol.principles b{font-weight:700}
+  ol.principles span{display:block;color:#555;font-size:13px;margin-top:2px}
+
+  table{width:100%;border-collapse:collapse;font-size:13.5px;margin:2px 0 6px}
+  th{text-align:left;font-size:10.5px;letter-spacing:.8px;text-transform:uppercase;
+    color:#666;font-weight:700;padding:0 10px 7px 0;border-bottom:1.5px solid #111}
+  td{padding:8px 10px 8px 0;border-bottom:1px solid #e6e6e6;vertical-align:top}
+  td:last-child,th:last-child{text-align:right;padding-right:0}
+  .num{font-variant-numeric:tabular-nums}
+  tr.total td{border-top:1.5px solid #111;border-bottom:none;font-weight:700;padding-top:9px}
+  tr.sub td{color:#555}
+  .dim{color:#777;font-size:12.5px}
+
+  /* schedule */
+  table.prog td{padding:9px 10px 9px 0}
+  table.prog .t{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap;width:58px}
+  table.prog .loc{font-weight:700;white-space:nowrap}
+  table.prog tr.drive td{background:#f6f6f6;color:#555;font-size:12.5px}
+  table.prog tr.drive .loc{font-weight:400}
+  table.prog tr.key td{border-bottom:1px solid #e6e6e6}
+  table.prog tr.key .loc::after{content:" ●";color:#111}
+  .mins{text-align:right;color:#777;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+  /* bar chart */
+  .chart{margin:10px 0 4px}
+  .bar{display:flex;align-items:center;gap:10px;margin-bottom:6px;font-size:13px}
+  .bar .lb{width:150px;flex-shrink:0}
+  .bar .tr{flex:1;background:#eee;height:17px;position:relative;border-radius:2px;overflow:hidden}
+  .bar .fl{height:100%;background:#111}
+  .bar .fl.g2{background:#777}
+  .bar .fl.g3{background:#bbb}
+  .bar .vl{width:56px;text-align:right;font-variant-numeric:tabular-nums;
+    flex-shrink:0;color:#555;font-size:12.5px}
+
+  .callout{border-left:3px solid #111;padding:2px 0 2px 14px;margin:14px 0;font-size:14px}
+  .rule{border:1.5px solid #111;padding:12px 14px;margin:16px 0;font-size:14px}
+
+  ol.notes{padding-left:0;list-style:none;counter-reset:n;margin:0}
+  ol.notes > li{counter-increment:n;margin-bottom:20px;padding-left:32px;position:relative}
+  ol.notes > li::before{content:counter(n) ".";position:absolute;left:0;top:0;
+    font-weight:700;font-size:13px}
+  ol.notes h3{margin:0 0 6px}
+  ol.notes ul{margin:0;padding-left:17px;font-size:13.5px;color:#333}
+  ol.notes ul li{margin-bottom:4px}
+
+  footer{margin-top:40px;padding-top:14px;border-top:1px solid #ccc;
+    font-size:12px;color:#777;line-height:1.6}
+
+  @media print{
+    body{padding:0;max-width:none;font-size:11pt}
+    h2{page-break-after:avoid} table{page-break-inside:avoid}
+    ol.notes > li{page-break-inside:avoid}
+  }
+  @media (max-width:520px){
+    .bar .lb{width:104px;font-size:12px}
+    .bar .vl{width:48px}
+    table.prog .t{width:50px;font-size:12.5px}
+    body{padding:20px 15px 60px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>12 Hours of Movement Misery</h1>
+  <div class="vitals">
+    Saturday 15 August 2026 · 8:00 AM – 8:00 PM · all times PM after 12:00<br>
+    Category <b>Open</b> · Start <b>Design District</b> · One car · Cruise band <b>5.10b–c / V3</b>
+  </div>
+</header>
+
+<h2>Principles</h2>
+
+<p class="lede">Six decisions drive everything below. If the day goes sideways, fall back on these
+rather than improvising.</p>
+
+<ol class="principles">
+  <li><b>Half your score has nothing to do with climbing.</b>
+    <span>Six gyms and two classes pay 56,000 of a projected 110,000. Driving and showing up
+    outrank sending. Never trade a gym or a class for wall time.</span></li>
+  <li><b>Points are per foot, so ropes are the engine.</b>
+    <span>A 50-ft route pays 3–6× a boulder of equivalent difficulty. Three of your six gyms are
+    boulder-only — those are sprints, not venues.</span></li>
+  <li><b>Lead is a flat 1.4× at every grade.</b>
+    <span>Verified across all 27 rows of the table. Lead anything you can lead without falling.</span></li>
+  <li><b>You must send, so never project.</b>
+    <span>A fall scores zero and costs time and skin. Stay 3–4 letters under onsight. Anything you
+    have to try twice was the wrong choice.</span></li>
+  <li><b>Repeat rather than explore.</b>
+    <span>Finding and logging a problem costs the same whether you climb it once or four times.
+    Four laps, then move. This is worth about 9,000 points over the day.</span></li>
+  <li><b>The binding constraint changes at midday.</b>
+    <span>Hours 1–5 <em>time</em> binds — climb the hardest grade you cruise, fast. Hours 9–12 your
+    <em>body</em> binds — climb the easiest thing with decent points-per-foot, on autobelay.</span></li>
+</ol>
+
+<h2>Where the 12 hours go</h2>
+
+<table>
+  <tr><th>Activity</th><th>Time</th><th>% of day</th></tr>
+  <tr><td>Autobelay laps</td><td class="num">3:35</td><td class="num">29.9%</td></tr>
+  <tr><td>Lead, partner belay</td><td class="num">3:00</td><td class="num">25.0%</td></tr>
+  <tr><td>Driving</td><td class="num">2:33</td><td class="num">21.2%</td></tr>
+  <tr><td>Bouldering</td><td class="num">1:15</td><td class="num">10.4%</td></tr>
+  <tr><td>Yoga + fitness classes</td><td class="num">0:50</td><td class="num">6.9%</td></tr>
+  <tr><td>Check-in, gear, walking</td><td class="num">0:35</td><td class="num">4.9%</td></tr>
+  <tr><td>Food, bathroom, Kaya admin</td><td class="num">0:12</td><td class="num">1.7%</td></tr>
+  <tr class="total"><td>Total</td><td class="num">12:00</td><td class="num">100%</td></tr>
+</table>
+
+<div class="chart">
+  <div class="bar"><div class="lb">Autobelay</div><div class="tr"><div class="fl" style="width:29.9%"></div></div><div class="vl">3:35</div></div>
+  <div class="bar"><div class="lb">Lead</div><div class="tr"><div class="fl" style="width:25.0%"></div></div><div class="vl">3:00</div></div>
+  <div class="bar"><div class="lb">Driving</div><div class="tr"><div class="fl g2" style="width:21.2%"></div></div><div class="vl">2:33</div></div>
+  <div class="bar"><div class="lb">Bouldering</div><div class="tr"><div class="fl" style="width:10.4%"></div></div><div class="vl">1:15</div></div>
+  <div class="bar"><div class="lb">Classes</div><div class="tr"><div class="fl g2" style="width:6.9%"></div></div><div class="vl">0:50</div></div>
+  <div class="bar"><div class="lb">Overhead</div><div class="tr"><div class="fl g3" style="width:6.6%"></div></div><div class="vl">0:47</div></div>
+</div>
+
+<p class="dim">Only <b>7 hours 50 minutes</b> of the twelve is spent touching rock. The remaining
+4 hours 10 is fixed cost — which is why overhead reduction matters as much as climbing well.</p>
+
+<h2>Where the points come from</h2>
+
+<table>
+  <tr><th>Source</th><th>Points</th><th>% of total</th></tr>
+  <tr><td>Travel bonus — six gyms (20,000 × 2)</td><td class="num">40,000</td><td class="num">36.3%</td></tr>
+  <tr><td>Lead climbing</td><td class="num">21,400</td><td class="num">19.4%</td></tr>
+  <tr><td>Autobelay laps</td><td class="num">20,900</td><td class="num">18.9%</td></tr>
+  <tr><td>Class bonus — both (8,000 × 2)</td><td class="num">16,000</td><td class="num">14.5%</td></tr>
+  <tr><td>Bouldering</td><td class="num">12,000</td><td class="num">10.9%</td></tr>
+  <tr class="total"><td>Projected team total</td><td class="num">110,300</td><td class="num">100%</td></tr>
+</table>
+
+<h3>Time spent against points earned</h3>
+
+<table>
+  <tr><th>Activity</th><th>% time</th><th>% points</th><th>Return</th></tr>
+  <tr><td>Classes</td><td class="num">6.9%</td><td class="num">14.5%</td><td class="num"><b>2.1×</b></td></tr>
+  <tr><td>Driving</td><td class="num">21.2%</td><td class="num">36.3%</td><td class="num"><b>1.7×</b></td></tr>
+  <tr><td>Bouldering</td><td class="num">10.4%</td><td class="num">10.9%</td><td class="num">1.0×</td></tr>
+  <tr><td>Lead</td><td class="num">25.0%</td><td class="num">19.4%</td><td class="num">0.8×</td></tr>
+  <tr><td>Autobelay</td><td class="num">29.9%</td><td class="num">18.9%</td><td class="num">0.6×</td></tr>
+</table>
+
+<div class="callout">
+  Driving and sitting in classes together consume <b>28% of the clock and return 50% of the score</b> —
+  and neither depends on how well you climb. That asymmetry is the entire strategy.
+</div>
+
+<h2>The program</h2>
+
+<table class="prog">
+  <tr><th>Time</th><th>Location</th><th>Activity</th><th>Min</th></tr>
+
+  <tr><td class="t">7:00</td><td class="loc">Design District</td>
+    <td>Check in. <b>Join both Kaya challenges</b> under Plano — one bouldering, one rope</td><td class="mins">40</td></tr>
+  <tr><td class="t">7:40</td><td class="loc">Design District</td>
+    <td>Rules meeting — mandatory. Ask whether autobelays count</td><td class="mins">20</td></tr>
+
+  <tr class="key"><td class="t">8:00</td><td class="loc">Design District</td>
+    <td><b>Lead, partner belay.</b> You 5.10b–5.10c · Partner 5.9–5.10a<br>
+    <span class="dim">Only rope gym without autobelay, and you're freshest. Skip the marquee walls.
+    If ropes are gridlocked, boulder V2 — sandbagged here.</span></td><td class="mins">150</td></tr>
+
+  <tr class="drive"><td class="t">10:30</td><td class="loc">→ The Hill</td>
+    <td>Passenger builds the next circuit in Kaya</td><td class="mins">15</td></tr>
+
+  <tr class="key"><td class="t">10:45</td><td class="loc">The Hill</td>
+    <td><b>Boulder sprint. V3, batched 4×</b><br>
+    <span class="dim">Boulder-only, not sandbagged, and you're still strong — best bouldering window
+    of the day. About 5 problems × 4 laps.</span></td><td class="mins">30</td></tr>
+
+  <tr class="drive"><td class="t">11:15</td><td class="loc">→ Grapevine</td>
+    <td>Eat properly in the car</td><td class="mins">30</td></tr>
+
+  <tr class="key"><td class="t">11:45</td><td class="loc">Grapevine</td>
+    <td><b>Sign up for both classes on arrival.</b> Then lead, or autobelay if 5.9+<br>
+    <span class="dim">Boulders sandbagged here — V2 only, and only if ropes are full.</span></td><td class="mins">75</td></tr>
+  <tr><td class="t">1:00</td><td class="loc">Grapevine</td>
+    <td><b>YOGA</b> — class bonus <span class="dim">· backup 1:40</span></td><td class="mins">25</td></tr>
+  <tr><td class="t">1:25</td><td class="loc">Grapevine</td>
+    <td>Climb — shift toward autobelay laps as you tire</td><td class="mins">65</td></tr>
+  <tr><td class="t">2:30</td><td class="loc">Grapevine</td>
+    <td><b>FITNESS</b> — class bonus <span class="dim">· backup 3:00, costs 30 min out of Fort Worth</span></td><td class="mins">25</td></tr>
+
+  <tr class="drive"><td class="t">3:00</td><td class="loc">→ Fort Worth</td><td></td><td class="mins">30</td></tr>
+
+  <tr class="key"><td class="t">3:30</td><td class="loc">Fort Worth</td>
+    <td><b>Boulder sprint. V2–V3, batched 4×</b><br>
+    <span class="dim">Drop to V2 if the first V3 feels like work.</span></td><td class="mins">30</td></tr>
+
+  <tr class="drive"><td class="t">4:00</td><td class="loc">→ Denton</td>
+    <td><b>Caffeine now</b>, not at 7:00</td><td class="mins">45</td></tr>
+
+  <tr class="key"><td class="t">4:45</td><td class="loc">Denton</td>
+    <td><b>Boulder sprint. V2, batched 4×</b><br>
+    <span class="dim">Gym 5 — worth 4,000 each just for arriving. Friendliest holds you can find.</span></td><td class="mins">30</td></tr>
+
+  <tr class="drive"><td class="t">5:15</td><td class="loc">→ Plano</td>
+    <td>Partner drives. Salve on hands, wipe off before climbing</td><td class="mins">35</td></tr>
+
+  <tr class="key"><td class="t">5:50</td><td class="loc">Plano</td>
+    <td><b>Log one send immediately</b> — banks the sixth-gym bonus, 8,000 each<br>
+    <span class="dim">Then autobelay laps until the horn. Both climbing, no belaying, jugs only.
+    Rotate routes rather than lapping one 4× back to back.</span></td><td class="mins">130</td></tr>
+
+  <tr class="total"><td class="t">8:00</td><td class="loc">Plano</td>
+    <td>OFF THE WALL. Log the 8 bonus entries. Scores in by 8:10</td><td class="mins">10</td></tr>
+  <tr><td class="t">8:30</td><td class="loc">Plano</td>
+    <td>After-party · awards 9:30 · raffle after <span class="dim">— must be present</span></td><td class="mins">—</td></tr>
+</table>
+
+<h2>Reference</h2>
+
+<h3>How long one send takes</h3>
+<table>
+  <tr><th>Method</th><th>Who climbs</th><th>Per send</th></tr>
+  <tr><td>Boulder, 14 ft, batched 4×</td><td>both at once</td><td class="num">1.2–1.6 min</td></tr>
+  <tr><td>Kids wall, 25 ft</td><td>both at once</td><td class="num">2.5–3 min</td></tr>
+  <tr><td>Autobelay, 50 ft</td><td>both at once</td><td class="num">4.5–6 min</td></tr>
+  <tr><td>Lead, 50 ft, partner belay</td><td>alternating</td><td class="num">13–16 min <span class="dim">per cycle</span></td></tr>
+</table>
+
+<h3>Team throughput, ranked</h3>
+<div class="chart">
+  <div class="bar"><div class="lb">Boulder V3 ×4</div><div class="tr"><div class="fl" style="width:100%"></div></div><div class="vl">220</div></div>
+  <div class="bar"><div class="lb">Boulder V2 ×4</div><div class="tr"><div class="fl" style="width:74%"></div></div><div class="vl">163</div></div>
+  <div class="bar"><div class="lb">Autobelay 5.9</div><div class="tr"><div class="fl g2" style="width:60%"></div></div><div class="vl">133</div></div>
+  <div class="bar"><div class="lb">Lead 5.10c</div><div class="tr"><div class="fl g2" style="width:55%"></div></div><div class="vl">121</div></div>
+  <div class="bar"><div class="lb">Boulder V1 ×4</div><div class="tr"><div class="fl" style="width:49%"></div></div><div class="vl">107</div></div>
+  <div class="bar"><div class="lb">Autobelay 5.8</div><div class="tr"><div class="fl g2" style="width:43%"></div></div><div class="vl">95</div></div>
+  <div class="bar"><div class="lb">Lead 5.10a</div><div class="tr"><div class="fl g2" style="width:38%"></div></div><div class="vl">84</div></div>
+  <div class="bar"><div class="lb">Boulder V0 ×4</div><div class="tr"><div class="fl g3" style="width:27%"></div></div><div class="vl">59</div></div>
+  <div class="bar"><div class="lb">Kids wall 5.6</div><div class="tr"><div class="fl g3" style="width:25%"></div></div><div class="vl">55</div></div>
+</div>
+<p class="dim">Team points per minute. Bouldering has the highest rate but collapses after ~30 minutes
+as skin and power go; autobelay runs at 60% of that rate essentially forever. Your route already
+matches this — three short boulder windows separated by drives that act as recovery.</p>
+
+<h3>Why easy boulders are a trap</h3>
+<table>
+  <tr><th>Batched 4×</th><th>Time for 4</th><th>Pts/min per person</th></tr>
+  <tr><td>V0</td><td class="num">3.8 min</td><td class="num">29</td></tr>
+  <tr><td>V1</td><td class="num">4.2 min</td><td class="num">54</td></tr>
+  <tr><td>V2</td><td class="num">4.8 min</td><td class="num">81</td></tr>
+  <tr><td><b>V3</b></td><td class="num">5.8 min</td><td class="num"><b>106</b></td></tr>
+  <tr><td>V4</td><td class="num">9.8 min</td><td class="num">85</td></tr>
+</table>
+<p class="dim">Finding and logging a problem costs ~95 seconds regardless of grade, so cheap problems
+drown in their own overhead. <b>The criterion isn't the grade — it's the fourth lap.</b> If lap four
+feels like lap one, take it, even at V4. If lap three starts costing you, drop down.</p>
+
+<div class="rule">
+  <b>Break-even, autobelay vs lead:</b> between 5.8 and 5.9. If Grapevine's autobelays are 5.9 or
+  harder, lap them instead of leading. If they're 5.7–5.8, lead while you're fresh.
+  After hour nine it stops mattering — a tired 5.9 lead pays 54 pts/min, 5.8 autobelay laps pay 91.
+</div>
+
+<h2>Notes</h2>
+
+<ol class="notes">
+
+<li>
+<h3>Before Saturday</h3>
+<ul>
+  <li><b>Count the autobelay routes at Plano and Grapevine in Kaya.</b> 130 min at Plano ÷ 5.25 per lap ≈ 25 laps each, and the 4×-per-route cap means you need <b>at least 7 routes</b>. Fewer and you run dry around 7:00 with an hour left — plan partner-belayed ropes or the kids wall as backup.</li>
+  <li>Note autobelay grades and heights while you're in there. Also check the kids wall height: weak at 25 ft, worth using at 35.</li>
+  <li>Find the tallest 5.10b–5.10c lead lines at Design District. Height is a straight multiplier.</li>
+  <li>Confirm both Kaya challenges are joined. Activity → Challenges → both visible.</li>
+  <li>Car: water, electrolytes, real food, caffeine, chargers, spare shoes, nail clippers, skin file, tape, salve.</li>
+</ul>
+</li>
+
+<li>
+<h3>Kill the overhead</h3>
+<ul>
+  <li><b>The passenger builds the next gym's circuit during every drive.</b> 153 minutes of driving is free planning time — pick 8–10 problems by number and wall, in walking order. This removes the single largest per-problem cost.</li>
+  <li><b>Batch the logging.</b> Four laps, then tap "log repeat" four times. Logging individually costs 20s × 100+ climbs.</li>
+  <li>Never walk back to a problem. All four laps happen while you're standing there.</li>
+  <li>Chalk up and tie in while your partner is lowering.</li>
+</ul>
+</li>
+
+<li>
+<h3>Logging the bonuses — Plano ropes list in Kaya</h3>
+<ul>
+  <li>Gym 1 through Gym 6 Open, plus Yoga/Fitness 1 and 2 Open.</li>
+  <li><b>Log every number up to your total</b>, not just the last one. Four gyms means logging Gym 1, 2, 3 and 4.</li>
+  <li>Tick each one as you leave that gym, not at 7:59.</li>
+  <li>Never log a gym or class you didn't actually do, or a category you didn't climb in.</li>
+</ul>
+</li>
+
+<li>
+<h3>Rules that cost you points</h3>
+<ul>
+  <li><b>Scan in at every front desk and sign every class list.</b> They audit at the end of the day and deduct. 40,000 points of travel bonus rests on six desk scans.</li>
+  <li>Must send clean, bottom to top, nothing off-route. A fall is zero.</li>
+  <li>Lead: clip every draw and the anchor, no takes, figure 8 tied in — no carabiner on the rope.</li>
+  <li>Only your partner may belay you.</li>
+  <li>Not in Kaya means not in the comp.</li>
+  <li>Spinner blows your send — restart from that point, still counts. Tell staff.</li>
+  <li>Audit your Kaya count and delete anything showing more than 4 sends.</li>
+  <li>Wristband stays on. It's your after-party ticket.</li>
+  <li>On the wall at 8:00 means stop. Scores submitted by 8:10.</li>
+</ul>
+</li>
+
+<li>
+<h3>Skin</h3>
+<ul>
+  <li>Bouldering is what spends it, and you're capped at 75 minutes of that, all midday, with the last two hours on jugs.</li>
+  <li>No projecting. Repeated attempts on one problem is the most expensive thing you can do — zero points, double skin cost.</li>
+  <li>Brush before you pull. Clean holds need less force and less skin.</li>
+  <li>Go easy on chalk, liquid chalk especially — it dries and splits skin over twelve hours.</li>
+  <li>Tape hot spots before they become flappers.</li>
+  <li>Salve during drives, wipe off on arrival.</li>
+  <li>Skin going early isn't a crisis — it's the signal to move to autobelay jug laps sooner. Leave a boulder gym early rather than grinding.</li>
+</ul>
+</li>
+
+<li>
+<h3>If you fall behind — cut in this order</h3>
+<ul>
+  <li>Denton bouldering past one send · <b>−2,500</b></li>
+  <li>Fort Worth bouldering past one send · <b>−3,500</b></li>
+  <li>Design District lead time · <b>−3,600 per 30 min</b></li>
+  <li>The Hill bouldering past one send · <b>−4,500</b></li>
+  <li>A yoga or fitness class · <b>−9,600</b></li>
+  <li>The sixth gym · <b>−16,000</b></li>
+  <li><b>Hard floor: walking into Plano by 6:00 PM.</b> Leave Denton mid-session if you have to. The boulder gyms only owe you one logged send each.</li>
+</ul>
+</li>
+
+<li>
+<h3>How the route was chosen</h3>
+<ul>
+  <li>All 24 possible orders starting at Design District and ending at Plano were evaluated, then every leg was randomised ±30% across 4,000 trials to test whether the answer depended on estimated drive times. It doesn't — two orders finish within a minute of each other and the rest fall away.</li>
+  <li>The tiebreaker isn't distance, it's the class window. This order puts you at Grapevine 11:45–3:00, bracketing both classes with margin; the runner-up lands you there at exactly 1:00 with none.</li>
+  <li>It also happens to be the right fatigue order: lead at Design while sharp, bouldering in short midday bursts, mindless autobelay laps at Plano when you're wrecked — and Plano is the after-party, so no drive at the end.</li>
+</ul>
+</li>
+
+<li>
+<h3>Assumptions worth verifying</h3>
+<ul>
+  <li>Rope heights assumed 50 ft, boulders 14 ft. Per-foot scoring makes height a straight multiplier, so check real numbers in Kaya.</li>
+  <li>Drive times are Saturday estimates, stress-tested for order but not for absolute clock. Check the six legs once in Maps and shift the schedule if anything's materially off — especially Fort Worth → Denton.</li>
+  <li>Fatigue decay is modelled, not measured. Neither of you has done a twelve-hour comp, so expect the afternoon to run slower than projected and cut from the boulder gyms first.</li>
+</ul>
+</li>
+
+</ol>
+
+<footer>
+  Projected team total ≈ 110,300 · 56,000 of that from bonuses that don't depend on climbing well.<br>
+  The plan's most likely failure mode isn't pacing — it's forgetting to scan in at a front desk.
+</footer>
+
+</body>
+</html>
